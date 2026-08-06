@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="color-scheme" content="light">
+  <title>Investment Fee Calculator – Compare Fees &amp; Long-Term Cost</title>
+  <meta
+    name="description"
+    content="Calculate how fund expense ratios, advisor fees, platform charges, trading costs and fixed fees affect long-term investment growth. Compare two scenarios instantly."
+  >
+  <link
+    rel="canonical"
+    href="https://yeshan-jun.github.io/investment-fee-calculator/"
+  >
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Investment Fee Calculator">
+  <meta
+    property="og:description"
+    content="Compare fund, advisor, platform, trading and fixed investment fees and see their long-term effect on portfolio growth."
+  >
+  <meta property="og:url" content="https://yeshan-jun.github.io/investment-fee-calculator/">
+  <meta property="og:image" content="https://yeshan-jun.github.io/investment-fee-calculator/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Investment Fee Calculator",
+    "url": "https://yeshan-jun.github.io/investment-fee-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "description": "Compare long-term investment results after fund, advisor, platform, trading and fixed fees.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- VARIABLE1 -->
+  <!-- VARIABLE2 -->
+  <!-- VARIABLE3 -->
+  <!-- VARIABLE4 -->
+  <!-- VARIABLE5 -->
+  <!-- VARIABLE6 -->
+  <!-- VARIABLE7 -->
+  <!-- VARIABLE8 -->
+  <!-- VARIABLE9 -->
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="Investment Fee Calculator home">
+        <span class="brand-mark" aria-hidden="true">%</span>
+        <span>Investment Fee Calculator</span>
+      </a>
+      <a
+        class="github-button"
+        href="https://github.com/yeshan-jun/investment-fee-calculator"
+        rel="nofollow noopener noreferrer"
+        target="_blank"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.23c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.39.96.1-.75.4-1.26.73-1.55-2.57-.29-5.28-1.29-5.28-5.72 0-1.26.45-2.3 1.2-3.11-.12-.3-.52-1.48.11-3.08 0 0 .98-.31 3.16 1.19A10.9 10.9 0 0 1 12 6.04c.98 0 1.94.13 2.85.38 2.19-1.5 3.17-1.19 3.17-1.19.63 1.6.23 2.78.11 3.08.74.81 1.2 1.85 1.2 3.11 0 4.45-2.71 5.42-5.29 5.71.42.36.79 1.07.79 2.17v3.25c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/>
+        </svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero shell" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Compare the real cost of investing</p>
+        <h1 id="page-title">Investment Fee Calculator</h1>
+        <p>See how fund, advisor, platform, trading and fixed fees change your ending balance and compound growth.</p>
+      </div>
+
+      <div class="calculator-layout">
+        <form id="calculator-form" class="input-panel" novalidate>
+          <section class="form-section" aria-labelledby="investment-heading">
+            <div class="section-heading-row">
+              <div>
+                <p class="section-kicker">Investment plan</p>
+                <h2 id="investment-heading">Set your assumptions</h2>
+              </div>
+              <button class="text-button" id="reset-calculator" type="button">Reset</button>
+            </div>
+
+            <div class="field-grid field-grid-global">
+              <label class="field">
+                <span>Initial investment</span>
+                <span class="input-shell"><span class="input-prefix" data-currency-symbol>$</span><input id="initial-investment" name="initial" type="number" min="0" step="100" value="100000" inputmode="decimal"></span>
+              </label>
+              <label class="field">
+                <span>Monthly contribution</span>
+                <span class="input-shell"><span class="input-prefix" data-currency-symbol>$</span><input id="monthly-contribution" name="monthly" type="number" min="0" step="10" value="500" inputmode="decimal"></span>
+              </label>
+              <label class="field">
+                <span>Investment period</span>
+                <span class="input-shell"><input id="investment-years" name="years" type="number" min="1" max="100" step="1" value="30" inputmode="numeric"><span class="input-suffix">years</span></span>
+              </label>
+              <label class="field">
+                <span>Expected annual return</span>
+                <span class="input-shell"><input id="annual-return" name="return" type="number" min="-99" max="1000" step="0.1" value="7" inputmode="decimal"><span class="input-suffix">%</span></span>
+              </label>
+              <label class="field">
+                <span>Currency</span>
+                <select id="currency" name="currency">
+                  <option value="USD" selected>USD — US Dollar</option>
+                  <option value="EUR">EUR — Euro</option>
+                  <option value="GBP">GBP — British Pound</option>
+                  <option value="CAD">CAD — Canadian Dollar</option>
+                  <option value="AUD">AUD — Australian Dollar</option>
+                  <option value="SGD">SGD — Singapore Dollar</option>
+                  <option value="JPY">JPY — Japanese Yen</option>
+                  <option value="INR">INR — Indian Rupee</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Contribution timing</span>
+                <select id="contribution-timing" name="timing">
+                  <option value="end" selected>End of each month</option>
+                  <option value="start">Start of each month</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <div class="scenario-stack">
+            <fieldset class="scenario-card scenario-a">
+              <legend><span class="scenario-dot" aria-hidden="true"></span>Scenario A</legend>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Fund expense ratio</span>
+                  <span class="input-shell"><input id="scenario-a-fund-fee" name="aFund" type="number" min="0" max="99.99" step="0.01" value="0.05" inputmode="decimal"><span class="input-suffix">%</span></span>
+                </label>
+                <label class="field">
+                  <span>Advisor fee</span>
+                  <span class="input-shell"><input id="scenario-a-advisor-fee" name="aAdvisor" type="number" min="0" max="99.99" step="0.01" value="0" inputmode="decimal"><span class="input-suffix">%</span></span>
+                </label>
+                <label class="field">
+                  <span>Platform fee</span>
+                  <span class="input-shell"><input id="scenario-a-platform-fee" name="aPlatform" type="number" min="0" max="99.99" step="0.01" value="0" inputmode="decimal"><span class="input-suffix">%</span></span>
+                </label>
+                <label class="field">
+                  <span>Annual fixed fee</span>
+                  <span class="input-shell"><span class="input-prefix" data-currency-symbol>$</span><input id="scenario-a-fixed-fee" name="aFixed" type="number" min="0" step="1" value="0" inputmode="decimal"></span>
+                </label>
+              </div>
+              <details class="more-fees">
+                <summary>More fees</summary>
+                <div class="field-grid advanced-grid">
+                  <label class="field"><span>Annual fee cap</span><span class="input-shell"><span class="input-prefix" data-currency-symbol>$</span><input id="scenario-a-fee-cap" name="aCap" type="number" min="0" step="1" placeholder="No cap" inputmode="decimal"></span></label>
+                  <label class="field"><span>Trade fee</span><span class="input-shell"><span class="input-prefix" data-currency-symbol>$</span><input id="scenario-a-trade-fixed" name="aTradeFixed" type="number" min="0" step="0.01" value="0" inputmode="decimal"></span></label>
+                  <label class="field"><span>Trade percentage</span><span class="input-shell"><input id="scenario-a-trade-rate" name="aTradeRate" type="number" min="0" max="99.99" step="0.01" value="0" inputmode="decimal"><span class="input-suffix">%</span></span></label>
+                  <label class="field"><span>Upfront fee</span><span class="input-shell"><input id="scenario-a-upfront-rate" name="aUpfrontRate" type="number" min="0" max="99.99" step="0.01" value="0" inputmode="decimal"><span class="input-suffix">%</span></span></label>
+                  <label class="field"><span>Upfront fixed fee</span><span class="input-shell"><span class="input-prefix" data-currency-symbol>$</span><input id="scenario-a-upfront-fixed" name="aUpfrontFixed" type="number" min="0" step="1" value="0" inputmode="decimal"></span></label>
+                  <label class="field"><span>Exit fee</span><span class="input-shell"><input id="scenario-a-exit-rate" name="aExitRate" type="number" min="0" max="99.99" step="0.01" value="0" inputmode="decimal"><span class="input-suffix">%</span></span></label>
+                  <label class="field"><span>Exit fixed fee</span><span class="input-shell"><span class="input-prefix" data-currency-symbol>$</span><input id="scenario-a-exit-fixed" name="aExitFixed" type="number" min="0" step="1" value="0" inputmode="decimal"></span></label>
+                </div>
+              </details>
+            </fieldset>
+
+            <fieldset class="scenario-card scenario-b">
+              <legend><span class="scenario-dot" aria-hidden="true"></span>Scenario B</legend>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Fund expense ratio</span>
+                  <span class="input-shell"><input id="scenario-b-fund-fee" name="bFund" type="number" min="0" max="99.99" step="0.01" value="0.75" inputmode="decimal"><span class="input-suffix">%</span></span>
+                </label>
+                <label class="field">
+                  <span>Advisor fee</span>
+                  <span class="input-shell"><input id="scenario-b-advisor-fee" name="bAdvisor" type="number" min="0" max="99.99" step="0.01" value="1" inputmode="decimal"><span class="input-suffix">%</span></span>
+                </label>
+                <label class="field">
+                  <span>Platform fee</span>
+                  <span class="input-shell"><input id="scenario-b-platform-fee" name="bPlatform" type="number" min="0" max="99.99" step="0.01" value="0" inputmode="decimal"><span class="input-suffix">%</span></span>
+                </label>
+                <label class="field">
+                  <span>Annual fixed fee</span>
+                  <span class="input-shell"><span class="input-prefix" data-currency-symbol>$</span><input id="scenario-b-fixed-fee" name="bFixed" type="number" min="0" step="1" value="0" inputmode="decimal"></span>
+                </label>
+              </div>
+              <details class="more-fees">
+                <summary>More fees</summary>
+                <div class="field-grid advanced-grid">
+                  <label class="field"><span>Annual fee cap</span><span class="input-shell"><span class="input-prefix" data-currency-symbol>$</span><input id="scenario-b-fee-cap" name="bCap" type="number" min="0" step="1" placeholder="No cap" inputmode="decimal"></span></label>
+                  <label class="field"><span>Trade fee</span><span class="input-shell"><span class="input-prefix" data-currency-symbol>$</span><input id="scenario-b-trade-fixed" name="bTradeFixed" type="number" min="0" step="0.01" value="0" inputmode="decimal"></span></label>
+                  <label class="field"><span>Trade percentage</span><span class="input-shell"><input id="scenario-b-trade-rate" name="bTradeRate" type="number" min="0" max="99.99" step="0.01" value="0" inputmode="decimal"><span class="input-suffix">%</span></span></label>
+                  <label class="field"><span>Upfront fee</span><span class="input-shell"><input id="scenario-b-upfront-rate" name="bUpfrontRate" type="number" min="0" max="99.99" step="0.01" value="0" inputmode="decimal"><span class="input-suffix">%</span></span></label>
+                  <label class="field"><span>Upfront fixed fee</span><span class="input-shell"><span class="input-prefix" data-currency-symbol>$</span><input id="scenario-b-upfront-fixed" name="bUpfrontFixed" type="number" min="0" step="1" value="0" inputmode="decimal"></span></label>
+                  <label class="field"><span>Exit fee</span><span class="input-shell"><input id="scenario-b-exit-rate" name="bExitRate" type="number" min="0" max="99.99" step="0.01" value="0" inputmode="decimal"><span class="input-suffix">%</span></span></label>
+                  <label class="field"><span>Exit fixed fee</span><span class="input-shell"><span class="input-prefix" data-currency-symbol>$</span><input id="scenario-b-exit-fixed" name="bExitFixed" type="number" min="0" step="1" value="0" inputmode="decimal"></span></label>
+                </div>
+              </details>
+            </fieldset>
+          </div>
+
+          <p id="form-error" class="form-error" role="status" aria-live="polite"></p>
+        </form>
+
+        <section class="results-panel" aria-labelledby="results-heading">
+          <div class="result-hero">
+            <p class="section-kicker">Comparison result</p>
+            <h2 id="results-heading"><span id="comparison-summary" aria-live="polite">Scenario A leaves more invested.</span></h2>
+            <p id="comparison-detail" class="result-detail">Adjust any field to update the comparison instantly.</p>
+          </div>
+
+          <div class="headline-grid">
+            <article class="headline-card highlight-card">
+              <span>Difference after fees</span>
+              <strong id="difference-value">$0.00</strong>
+              <small id="difference-label">between both scenarios</small>
+            </article>
+            <article class="headline-card">
+              <span>Scenario A balance</span>
+              <strong id="scenario-a-balance">$0.00</strong>
+              <small id="scenario-a-fee-drag">$0.00 total fee drag</small>
+            </article>
+            <article class="headline-card">
+              <span>Scenario B balance</span>
+              <strong id="scenario-b-balance">$0.00</strong>
+              <small id="scenario-b-fee-drag">$0.00 total fee drag</small>
+            </article>
+          </div>
+
+          <section class="chart-card" aria-labelledby="growth-chart-heading">
+            <div class="chart-heading">
+              <div>
+                <p class="section-kicker">Portfolio growth</p>
+                <h3 id="growth-chart-heading">Balance by year</h3>
+              </div>
+              <div class="chart-legend" aria-label="Chart legend">
+                <span><i class="legend-line baseline-line"></i>No fees</span>
+                <span><i class="legend-line scenario-a-line"></i>Scenario A</span>
+                <span><i class="legend-line scenario-b-line"></i>Scenario B</span>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="growth-chart" width="760" height="360" role="img" aria-label="Line chart comparing portfolio balances by year"></canvas>
+            </div>
+          </section>
+
+          <div class="table-card">
+            <div class="table-heading">
+              <div>
+                <p class="section-kicker">Fee breakdown</p>
+                <h3>What the fees cost</h3>
+              </div>
+              <span class="table-note">Direct fees and missed growth are shown separately.</span>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Metric</th>
+                    <th scope="col">Scenario A</th>
+                    <th scope="col">Scenario B</th>
+                  </tr>
+                </thead>
+                <tbody id="results-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button class="action-button primary-action" id="copy-result" type="button">Copy result</button>
+            <button class="action-button" id="share-result" type="button">Share calculation</button>
+            <button class="action-button" id="download-csv" type="button">Download CSV</button>
+          </div>
+          <p id="action-status" class="action-status" aria-live="polite"></p>
+        </section>
+      </div>
+    </section>
+
+    <section class="content-section shell" aria-labelledby="fee-drag-heading">
+      <div class="content-grid">
+        <article>
+          <p class="eyebrow">Understand the result</p>
+          <h2 id="fee-drag-heading">See direct fees and lost compound growth</h2>
+          <p>Investment costs reduce a portfolio in two ways. The first is the amount charged directly. The second is the future growth that the deducted money no longer earns. This calculator separates those amounts so the long-term difference is easier to evaluate.</p>
+        </article>
+        <article>
+          <p class="eyebrow">Compare complete fee structures</p>
+          <h2>Combine fund, advisor and platform costs</h2>
+          <p>Use the main fee fields for recurring percentages and annual fixed charges. Open “More fees” to add caps, transaction charges, upfront costs and exit costs. Each scenario is simulated month by month against the same no-fee baseline.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="formula-section shell" aria-labelledby="method-heading">
+      <div class="formula-card">
+        <div>
+          <p class="eyebrow">Calculation method</p>
+          <h2 id="method-heading">Monthly cash-flow simulation</h2>
+        </div>
+        <div class="method-steps">
+          <div><span>1</span><p>Add the scheduled contribution and apply transaction costs.</p></div>
+          <div><span>2</span><p>Apply the monthly equivalent of the expected annual return.</p></div>
+          <div><span>3</span><p>Deduct recurring percentage and fixed fees, respecting any annual cap.</p></div>
+          <div><span>4</span><p>Compare both scenarios with an identical no-fee baseline.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">© 2026 Investment Fee Calculator.</div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

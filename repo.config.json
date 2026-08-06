@@ -1,0 +1,20 @@
+{
+  "repo_name": "investment-fee-calculator",
+  "description": "Compare fund, advisor, platform, trading, and fixed investment fees to see their long-term effect on portfolio growth.",
+  "visibility": "public",
+  "homepage": "https://yeshan-jun.github.io/investment-fee-calculator/",
+  "topics": [
+    "investment-fee-calculator",
+    "financial-calculator",
+    "expense-ratio-calculator",
+    "advisor-fee-calculator",
+    "fee-drag",
+    "compound-growth",
+    "github-pages",
+    "pwa"
+  ],
+  "default_branch": "main",
+  "create_readme": false,
+  "source_stack": "html + css + js",
+  "pages_stack": "html + css + js"
+}
