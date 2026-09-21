@@ -6,7 +6,7 @@ Investment Fee Calculator is a responsive, browser-based tool for comparing the 
 
 The tool compares two fee structures against the same investment plan and the same no-fee baseline. It can model fund expense ratios, financial advisor fees, investment platform charges, annual fixed costs, transaction fees, upfront charges, exit charges, and annual fee caps. The result is a practical comparison that helps a user evaluate two funds, two advisors, two platforms, or two account structures.
 
-The entire project is built with plain HTML, CSS, and JavaScript. It has no runtime dependency, no account system, and no required build step. It can be published directly through GitHub Pages or served from any standard static web server.
+The entire project is built with plain HTML, CSS, and JavaScript. It has no runtime dependency, no account system, and no required build step. It can be published directly through GitHub Pages or served from any standard static web server
 
 ## What It Does
 
